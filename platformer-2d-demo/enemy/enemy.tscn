@@ -249,6 +249,7 @@ offsets = PackedFloat32Array(0.5, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=596459649]
+modulate = Color(0.6895077, 0.63876164, 1, 1)
 collision_layer = 2
 collision_mask = 24
 script = ExtResource("5")
@@ -304,4 +305,5 @@ color_ramp = SubResource("7")
 stream = ExtResource("3")
 
 [node name="Explode" type="AudioStreamPlayer2D" parent="." unique_id=453738939]
+modulate = Color(0.9636772, 0.9579284, 1, 1)
 stream = ExtResource("2")

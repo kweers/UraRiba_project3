@@ -103,6 +103,7 @@ scale = Vector2(0.8, 0.8)
 texture = ExtResource("4")
 
 [node name="B3" type="Sprite2D" parent="." unique_id=2021364363]
+modulate = Color(1, 0.6395228, 0.8191539, 1)
 z_index = -2
 material = ExtResource("1")
 position = Vector2(-2, -58)
