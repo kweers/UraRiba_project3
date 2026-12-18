@@ -4,6 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://cygtqanamu68e" path="res://level/level.tscn" id="3"]
 [ext_resource type="PackedScene" uid="uid://dsqy8lxrpip13" path="res://player/player.tscn" id="4"]
 [ext_resource type="PackedScene" uid="uid://nhpj5cy87771" path="res://gui/pause_menu_singleplayer.tscn" id="4_x6l06"]
+[ext_resource type="PackedScene" uid="uid://bc4a8j7okb15h" path="res://enemy/enemy.tscn" id="5_2olji"]
+[ext_resource type="Texture2D" uid="uid://dejfdvlpnwr3q" path="res://level/props/ground_flowers_1.webp" id="5_lf6ks"]
+[ext_resource type="Texture2D" uid="uid://bhqeay3mivam5" path="res://level/props/vine_2.webp" id="6_pj3lu"]
+[ext_resource type="Texture2D" uid="uid://b42o8ira0fycj" path="res://level/props/tree_1.webp" id="8_ma7jk"]
+[ext_resource type="Texture2D" uid="uid://juv5i2dnrlbl" path="res://level/props/vine_1.webp" id="9_5h3x8"]
+[ext_resource type="Texture2D" uid="uid://dxh02q4va7bck" path="res://level/props/flower_1.webp" id="10_0y84f"]
+[ext_resource type="Texture2D" uid="uid://dcc2o0c0f2hdx" path="res://level/props/tree_2.webp" id="11_5u38p"]
 
 [node name="Game" type="Node" unique_id=924924404]
 process_mode = 3
@@ -13,12 +20,58 @@ script = ExtResource("2")
 
 [node name="Player" parent="Level" unique_id=717387679 instance=ExtResource("4")]
 z_index = 3
-position = Vector2(90, 636.5)
+position = Vector2(85, 636.5)
 scale = Vector2(1, 1)
 
 [node name="InterfaceLayer" type="CanvasLayer" parent="." unique_id=837823649]
 layer = 100
 
 [node name="PauseMenu" parent="InterfaceLayer" unique_id=1388998718 instance=ExtResource("4_x6l06")]
+
+[node name="GroundFlowers1" type="Sprite2D" parent="InterfaceLayer" unique_id=907666489]
+position = Vector2(135, 328)
+texture = ExtResource("5_lf6ks")
+
+[node name="GroundFlowers2" type="Sprite2D" parent="InterfaceLayer" unique_id=1084596591]
+position = Vector2(194, 330)
+texture = ExtResource("5_lf6ks")
+
+[node name="Vine2" type="Sprite2D" parent="InterfaceLayer" unique_id=1950234316]
+position = Vector2(741, 401)
+texture = ExtResource("6_pj3lu")
+
+[node name="Enemy" parent="." unique_id=596459649 instance=ExtResource("5_2olji")]
+position = Vector2(177, 419)
+
+[node name="Enemy2" parent="." unique_id=1572797168 instance=ExtResource("5_2olji")]
+position = Vector2(-5, 110)
+
+[node name="Tree1" type="Sprite2D" parent="." unique_id=223279860]
+position = Vector2(776, 310)
+texture = ExtResource("8_ma7jk")
+
+[node name="GroundFlowers1" type="Sprite2D" parent="." unique_id=1714838015]
+position = Vector2(753, 369)
+texture = ExtResource("5_lf6ks")
+
+[node name="GroundFlowers2" type="Sprite2D" parent="." unique_id=606036388]
+position = Vector2(469, 202)
+texture = ExtResource("5_lf6ks")
+
+[node name="Vine1" type="Sprite2D" parent="." unique_id=432618953]
+position = Vector2(675, 159)
+texture = ExtResource("9_5h3x8")
+
+[node name="Flower1" type="Sprite2D" parent="." unique_id=52560495]
+position = Vector2(-102, 601)
+texture = ExtResource("10_0y84f")
+
+[node name="GroundFlowers3" type="Sprite2D" parent="." unique_id=1125117867]
+position = Vector2(-35, 647)
+texture = ExtResource("5_lf6ks")
+
+[node name="Tree2" type="Sprite2D" parent="." unique_id=327625706]
+position = Vector2(424, 325)
+texture = ExtResource("11_5u38p")
 
 [connection signal="coin_collected" from="Level/Player" to="InterfaceLayer/PauseMenu" method="_on_coin_collected"]
