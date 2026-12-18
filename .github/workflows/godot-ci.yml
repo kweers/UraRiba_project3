@@ -1,0 +1,50 @@
+# Название пайплайна, отображается во вкладке Actions
+name: godot-ci
+
+# Триггер: запускать при каждом push в ветку main
+on:
+  push:
+    branches: [ main ]
+
+# Если во время сборки приходит новый push, старая сборка отменяется
+concurrency:
+  group: godot-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Глобальные переменные, доступны во всех шагах
+env:
+  GODOT_VERSION: 4.4.1   # <-- ПОДСТАВЬТЕ вашу версию
+
+jobs:
+  export-game:
+    name: Export game
+    runs-on: ubuntu-latest        # виртуальная машина GitHub с Ubuntu
+    permissions:
+      contents: write             # право создавать релизы и теги
+    steps:
+      # Шаг 1: скачать код репозитория на раннер
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      # Шаг 2: скачать Godot и шаблоны экспорта, выполнить экспорт
+      # по пресетам из export_presets.cfg
+      - name: Godot Export
+        id: export
+        uses: firebelley/godot-export@v7.0.0
+        with:
+          godot_executable_download_url: https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64.zip
+          godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_export_templates.tpz
+          relative_project_path: ./
+          cache: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Шаг 3: создать GitHub Release и приложить собранные архивы
+      - name: Create release
+        uses: ncipollo/release-action@v1.18.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          generateReleaseNotes: true
+          tag: v${{ github.run_number }}
+          allowUpdates: true
+          artifacts: ${{ steps.export.outputs.archive_directory }}/*
