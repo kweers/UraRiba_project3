@@ -165,6 +165,7 @@ _data = {
 radius = 10.0499
 
 [node name="Coin" type="Area2D" unique_id=143622931]
+modulate = Color(0.9615266, 1, 0.6778824, 1)
 collision_layer = 0
 monitorable = false
 script = ExtResource("4")
