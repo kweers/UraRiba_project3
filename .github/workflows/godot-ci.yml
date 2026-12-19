@@ -13,7 +13,7 @@ concurrency:
 
 # Глобальные переменные, доступны во всех шагах
 env:
-  GODOT_VERSION: 4.4.1   # <-- ПОДСТАВЬТЕ вашу версию
+  GODOT_VERSION: 4.8   # версия Godot для сборки
 
 jobs:
   export-game:
