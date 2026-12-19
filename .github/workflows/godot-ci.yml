@@ -13,7 +13,7 @@ concurrency:
 
 # Глобальные переменные, доступны во всех шагах
 env:
-  GODOT_VERSION: 4.4.1   # <-- ПОДСТАВЬТЕ вашу версию
+  GODOT_VERSION: 4.8   # версия Godot для сборки
 
 jobs:
   export-game:
@@ -34,7 +34,7 @@ jobs:
         with:
           godot_executable_download_url: https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64.zip
           godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_export_templates.tpz
-          relative_project_path: ./
+          relative_project_path: ./platformer-2d-demo
           cache: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
